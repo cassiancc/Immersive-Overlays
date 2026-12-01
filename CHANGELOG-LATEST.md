@@ -1,2 +1,2 @@
-### Changed
-- Now bundles Asphodel API rather than MRU.
+### Fixed
+- Updated bundled Asphodel API dependency to support Java 17.
