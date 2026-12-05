@@ -187,14 +187,8 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
-    modImplementation("cc.cassian.asphodel:asphodel-api-fabric:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
-    include("cc.cassian.asphodel:asphodel-api-fabric:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
-
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    if (stonecutter.eval(mcVersion, ">26")) {
-        modImplementation("maven.modrinth:mcqoy:0.4.1+fabric-26.1")
-    } else {
-        modImplementation("maven.modrinth:mcqoy:k8u6AZVM")
+    modImplementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel_api")}+${property("deps.minecraft")}"){
+        exclude("net.fabricmc")
     }
 
     // Cloth Config
@@ -440,17 +434,17 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft") as String)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
-        optional("cloth-config")
-        embeds("asphodel-api")
+        requires("asphodel-api")
+        optional("yacl")
     }
 
     curseforge {
         projectId = property("publish.curseforge") as String
         accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft") as String)
-        minecraftVersions.addAll(additionalVersions)
+        minecraftVersions.addAll(additionalVersions.map { it.replace("-rc-1", "-snapshot") })
         requires("fabric-api")
-        embeds("asphodel-api")
+        requires("asphodel-api")
         client = true
         server = false
     }

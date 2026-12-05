@@ -1,6 +1,7 @@
 package cc.cassian.immersiveoverlays.helpers;
 
 import cc.cassian.asphodel.util.CommonUtils;
+import cc.cassian.immersiveoverlays.ModClient;
 import cc.cassian.immersiveoverlays.config.ModConfig;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -48,5 +49,10 @@ public class ModHelpers {
         if (CommonUtils.exists("config.%s.%s.tooltip".formatted(MOD_ID, field.getName())))
             return Component.translatable(key);
         else return Component.empty();
+    }
+
+    @SuppressWarnings("false")
+    public static boolean showDevInfo() {
+        return ModClient.DEBUG && cc.cassian.asphodel.Platform.INSTANCE.isDeveloperEnvironment();
     }
 }

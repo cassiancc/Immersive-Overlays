@@ -24,25 +24,11 @@ public class ImmersiveOverlaysForgeClient {
         //Register config screen.
         registerModsPage(context);
         MinecraftForge.EVENT_BUS.addListener(ImmersiveOverlaysForgeClient::checkInventoryForOverlays);
-        MinecraftForge.EVENT_BUS.addListener(ImmersiveOverlaysForgeClient::renderGameOverlayEvent);
         eventBus.addListener(ImmersiveOverlaysForgeClient::loadComplete);
-        eventBus.addListener(ImmersiveOverlaysForgeClient::registerKeybinds);
     }
 
     public static void loadComplete(FMLClientSetupEvent event) {
         ModLists.loadLists();
-    }
-
-
-    public static void renderGameOverlayEvent(RenderGuiOverlayEvent.Post event) {
-        if (event.getOverlay().id().toString().equals("minecraft:hotbar")) {
-            ModClient.registerOverlays(event);
-        }
-    }
-
-    public static void registerKeybinds(RegisterKeyMappingsEvent event){
-        event.register(ModClient.overlayToggle);
-        event.register(ModClient.overlaySettings);
     }
 
     public static void checkInventoryForOverlays(TickEvent.ClientTickEvent event){

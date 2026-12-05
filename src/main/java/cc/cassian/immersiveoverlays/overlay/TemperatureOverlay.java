@@ -2,9 +2,9 @@ package cc.cassian.immersiveoverlays.overlay;
 
 import cc.cassian.asphodel.client.util.HudUtils;
 import cc.cassian.immersiveoverlays.ModClient;
-import cc.cassian.immersiveoverlays.Platform;
 import cc.cassian.immersiveoverlays.compat.*;
 import cc.cassian.immersiveoverlays.config.ModConfig;
+import cc.cassian.immersiveoverlays.helpers.ModHelpers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
@@ -57,7 +57,7 @@ public class TemperatureOverlay {
     public static TemperaturePair getTemperature(LocalPlayer player, GuiGraphics guiGraphics) {
         if (ModCompat.TOUGH_AS_NAILS && ModConfig.get().compat_tough_as_nails_temperature) {
             if (ToughAsNailsCompat.isTemperatureEnabled()) {
-                if (Platform.showDevInfo()) {
+                if (ModHelpers.showDevInfo()) {
                     HudUtils.drawString(guiGraphics, Minecraft.getInstance().font, Component.literal("Using Tough as Nails for Temperature!"), 0, 0, -1);
                 }
                 String temperature = ToughAsNailsCompat.getAmbientTemperature(player);
@@ -73,7 +73,7 @@ public class TemperatureOverlay {
         }
         //? if forge || neoforge {
         /*if (ModCompat.COLD_SWEAT && ModConfig.get().compat_cold_sweat_temperature) {
-            if (Platform.showDevInfo()) {
+            if (ModHelpers.showDevInfo()) {
                 HudUtils.drawString(guiGraphics, Minecraft.getInstance().font, Component.literal("Using Cold Sweat for Temperature!"), 0, 0, -1);
             }
             return ColdSweatCompat.getTemperaturePair(player);
@@ -81,7 +81,7 @@ public class TemperatureOverlay {
         *///?}
         //? if forge || neoforge {
         /*if (ModCompat.LEGENDARY_SURVIVAL_OVERHAUL && ModConfig.get().compat_legendary_survival_overhaul_temperature) {
-            if (Platform.showDevInfo()) {
+            if (ModHelpers.showDevInfo()) {
                 HudUtils.drawString(guiGraphics, Minecraft.getInstance().font, Component.literal("Using Legendary Survival Overhaul for Temperature!"), 0, 0, -1);
             }
             TemperaturePair temperaturePair = LegendarySurvivalOverhaulCompat.getTemperaturePair(player);
@@ -91,7 +91,7 @@ public class TemperatureOverlay {
         *///?}
         //? if fabric || 1.21.1 {
         if (ModCompat.THERMOO && ModConfig.get().compat_thermoo_temperature) {
-            if (Platform.showDevInfo()) {
+            if (ModHelpers.showDevInfo()) {
 				HudUtils.drawString(guiGraphics, Minecraft.getInstance().font, Component.literal("Using Thermoo for Temperature!"), 0, 0, -1);
             }
             TemperaturePair temperaturePair = ThermooCompat.getTemperaturePair(player);
@@ -102,7 +102,7 @@ public class TemperatureOverlay {
         //? if (forge) || (neoforge && =1.21.1) {
         /*if (ModCompat.OREGANIZED && ModConfig.get().compat_oreganized_temperature) {
             int temperature =  OreganizedCompat.getAmbientTemperatureFromThermometer(player);
-            if (Platform.showDevInfo()) {
+            if (ModHelpers.showDevInfo()) {
                 HudUtils.drawString(guiGraphics, Minecraft.getInstance().font, Component.literal("Oreganized: " + temperature), 0, 0, -1);
             }
             return new TemperaturePair(Component.translatable("tooltip.oreganized.heat_"+temperature), OreganizedCompat.getTemperatureColourFromThermometer(temperature), "heat_"+temperature);

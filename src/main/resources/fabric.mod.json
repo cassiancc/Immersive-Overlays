@@ -27,7 +27,7 @@
     "homepage": "https://modrinth.com/mod/immersive-overlays"
   },
   "license": "MIT",
-  "icon": "icon.png",
+  "icon": "assets/immersiveoverlays/icon.png",
   "environment": "client",
   "mixins": [
     "immersiveoverlays.mixins.json"
@@ -44,7 +44,7 @@
     "fabricloader": ">=0.19.5",
     "minecraft": "${minecraft}",
     "fabric-api": "*",
-    "asphodel_api": ">=1.1.3"
+    "asphodel_api": ">=1.4.1"
   },
   "recommends": {
     "cloth-config": "*",

@@ -221,7 +221,6 @@ tasks {
 
 dependencies {
     implementation("cc.cassian.asphodel:asphodel-api-neoforge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
-    jarJar("cc.cassian.asphodel:asphodel-api-neoforge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
     interfaceInjectionData("cc.cassian.asphodel:asphodel-api-neoforge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
 
     // Cloth Config
@@ -379,8 +378,8 @@ publishMods {
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft") as String)
         minecraftVersions.addAll(additionalVersions)
-        embeds("asphodel-api")
-        optional("cloth-config")
+        requires("asphodel-api")
+        optional("yacl")
     }
 
     curseforge {
@@ -394,7 +393,7 @@ publishMods {
         minecraftVersions.addAll(additionalVersions)
         client = true
         server = false
-        embeds("asphodel-api")
+        requires("asphodel-api")
     }
 }
 

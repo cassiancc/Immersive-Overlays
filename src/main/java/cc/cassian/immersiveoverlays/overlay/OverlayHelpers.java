@@ -18,9 +18,6 @@ import net.minecraft.world.item.CompassItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.client.gui.GuiGraphics;
-//? if >1.21.6 {
-/*import net.minecraft.client.renderer.RenderPipelines;
-*///?}
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -42,10 +39,7 @@ public class OverlayHelpers {
             final int xPlacementWithOffset = xPlacement-xOffset-4;
             final int uWidth = fontWidth+xOffset+4;
             //? if >1.21 {
-            guiGraphics.blitSprite(
-                    //? if >1.21.2
-                    //RenderPipelines.GUI_TEXTURED,
-                    ModClient.locate("background"), xPlacementWithOffset, yPlacementWithOffset, uWidth, tooltipSize);
+            HudUtils.blitSprite(guiGraphics, ModClient.locate("background"), xPlacementWithOffset, yPlacementWithOffset, uWidth, tooltipSize);
             //?} else {
             
             /*int textureOffset = OverlayHelpers.getTextureOffsetFromSize(tooltipSize);

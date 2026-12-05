@@ -16,7 +16,6 @@ public final class ImmersiveOverlaysFabricClient implements ClientModInitializer
     public void onInitializeClient() {
         // This entrypoint is suitable for setting up client-specific logic, such as rendering.
         ModClient.init();
-        ModClient.registerOverlays();
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             OverlayHelpers.checkInventoryForOverlays(minecraft);
             OverlayHelpers.checkKeybind();
@@ -24,8 +23,6 @@ public final class ImmersiveOverlaysFabricClient implements ClientModInitializer
         ClientLifecycleEvents.CLIENT_STARTED.register((client -> {
             ModLists.loadLists();
         }));
-        ClientVersionedUtil.registerKeyMapping(ModClient.overlayToggle);
-        ClientVersionedUtil.registerKeyMapping(ModClient.overlaySettings);
     }
 
 }

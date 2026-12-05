@@ -1,2 +1,4 @@
-### Fixed
-- Updated bundled Asphodel API dependency to support Java 17.
+### Changed
+- Asphodel API is no longer bundled.
+- Support for 26.4.
+- YACL dropdowns now show item name previews.

@@ -3,7 +3,6 @@ package cc.cassian.immersiveoverlays.neoforge;
 //? if neoforge {
 
 /*import cc.cassian.immersiveoverlays.ModClient;
-import cc.cassian.immersiveoverlays.Platform;
 import cc.cassian.immersiveoverlays.config.ModConfig;
 import cc.cassian.immersiveoverlays.helpers.ModLists;
 import cc.cassian.immersiveoverlays.config.ModConfigFactory;
@@ -44,22 +43,9 @@ public class ImmersiveOverlaysNeoForgeClient {
     }
 
     @SubscribeEvent
-    public static void renderGameOverlayEvent(RegisterGuiLayersEvent event) {
-        ModClient.registerOverlays(event);
-    }
-
-    @SubscribeEvent
     public static void checkInventoryForOverlays(ClientTickEvent.Post event){
         OverlayHelpers.checkInventoryForOverlays(Minecraft.getInstance());
         OverlayHelpers.checkKeybind();
-    }
-
-    @SubscribeEvent
-    public static void registerKeybinds(RegisterKeyMappingsEvent event){
-        event.register(ModClient.overlayToggle);
-        event.register(ModClient.overlaySettings);
-        //? if >1.21.8
-        //event.registerCategory(ModClient.CATEGORY);
     }
 
     //Integrate Cloth Config screen (if mod present) with NeoForge mod menu.

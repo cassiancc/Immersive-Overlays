@@ -10,9 +10,9 @@ authors = "cassiancc, noelledotjpg"
 description = '''
 Overlays useful info like coordinates and the time - as long as you have the right item.
 '''
-logoFile = "icon.png"
-iconFile = "icon.png"
-bannerFile = "icon.png"
+logoFile = "assets/immersiveoverlays/icon.png"
+iconFile = "assets/immersiveoverlays/icon.png"
+bannerFile = "assets/immersiveoverlays/icon.png"
 issueTrackerURL = "https://github.com/cassiancc/Immersive-Overlays/issues"
 displayURL="https://modrinth.com/mod/immersive-overlays"
 modURL="https://modrinth.com/mod/immersive-overlays"
@@ -35,7 +35,7 @@ side = "CLIENT"
 [[dependencies.immersiveoverlays]]
 modId = "asphodel_api"
 type = "required"
-versionRange = "[1.1.3, )"
+versionRange = "[1.4.1, )"
 ordering = "NONE"
 side = "CLIENT"
 

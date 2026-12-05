@@ -1,6 +1,8 @@
 package cc.cassian.immersiveoverlays;
 
 
+import cc.cassian.asphodel.client.events.ClientEventDispatcher;
+import cc.cassian.asphodel.client.fabric.ClientVersionedUtil;
 import cc.cassian.immersiveoverlays.config.ModConfig;
 
 import cc.cassian.immersiveoverlays.overlay.*;
@@ -22,9 +24,9 @@ public class ModClient {
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
     public static final int CONFIG_VERSION = 5;
     public static boolean DEBUG = false;
-
+    public static ClientEventDispatcher EVENTS = new ClientEventDispatcher(ModClient.MOD_ID);
     //? if >1.21.8 {
-    /*public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(locate("keybinds")); // The category translation key used to categorize in the Controls screen
+    /*public static final KeyMapping.Category CATEGORY = EVENTS.registerKeyMappingCategory(locate("keybinds")); // The category translation key used to categorize in the Controls screen
     *///?} else {
     public static final String CATEGORY = "key.category.immersiveoverlays.keybinds";
      //?}
@@ -47,23 +49,15 @@ public class ModClient {
 
     public static void init() {
         ModConfig.load();
-    }
-
-    public static void registerOverlays(
-            //? neoforge
-            //RegisterGuiLayersEvent event
-            //? forge
-            //RenderGuiOverlayEvent event
-    ) {
-        //? fabric
-        Object event = null;
-        Platform.registerOverlay(ModClient.locate("biome"), BiomeOverlay::renderGameOverlayEvent, event);
-        Platform.registerOverlay(ModClient.locate("clock"), ClockOverlay::renderGameOverlayEvent, event);
-        Platform.registerOverlay(ModClient.locate("moon"), MoonOverlay::renderGameOverlayEvent, event);
-        Platform.registerOverlay(ModClient.locate("compass"), CompassOverlay::renderGameOverlayEvent, event);
-        Platform.registerOverlay(ModClient.locate("speed"), SpeedOverlay::renderGameOverlayEvent, event);
-        Platform.registerOverlay(ModClient.locate("temperature"), TemperatureOverlay::renderGameOverlayEvent, event);
-        Platform.registerOverlay(ModClient.locate("wind"), WindOverlay::renderGameOverlayEvent, event);
+        EVENTS.registerOverlay(ModClient.locate("biome"), BiomeOverlay::renderGameOverlayEvent);
+        EVENTS.registerOverlay(ModClient.locate("clock"), ClockOverlay::renderGameOverlayEvent);
+        EVENTS.registerOverlay(ModClient.locate("moon"), MoonOverlay::renderGameOverlayEvent);
+        EVENTS.registerOverlay(ModClient.locate("compass"), CompassOverlay::renderGameOverlayEvent);
+        EVENTS.registerOverlay(ModClient.locate("speed"), SpeedOverlay::renderGameOverlayEvent);
+        EVENTS.registerOverlay(ModClient.locate("temperature"), TemperatureOverlay::renderGameOverlayEvent);
+        EVENTS.registerOverlay(ModClient.locate("wind"), WindOverlay::renderGameOverlayEvent);
+        EVENTS.registerKeyMapping(ModClient.overlayToggle);
+        EVENTS.registerKeyMapping(ModClient.overlaySettings);
     }
 
     public static ResourceLocation locate(String path) {

@@ -3,12 +3,16 @@ package cc.cassian.immersiveoverlays.config;
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
 import java.lang.reflect.Field;
 import java.util.LinkedHashMap;
 import java.util.Locale;
+import java.util.function.Function;
 
 import static cc.cassian.immersiveoverlays.helpers.ModHelpers.fieldGet;
 import static cc.cassian.immersiveoverlays.helpers.ModHelpers.fieldName;
@@ -126,7 +130,7 @@ public class YetAnotherConfigFactory {
                                 ()-> fieldGet(configInstance, field),
                                 (value)->fieldSetter(configInstance, field, value)
                 )
-                .controller(StringControllerBuilder::create)
+                .controller(listController(field.getName()))
                 .initial("")
                 .build());
             }
@@ -136,6 +140,16 @@ public class YetAnotherConfigFactory {
         }
         builder.save(ModConfig::save);
         return builder.build().generateScreen(parent);
+    }
+
+    private static Function<Option<String>, ControllerBuilder<String>> listController(String name) {
+        if (name.contains("items")) {
+            return stringOption -> DropdownStringControllerBuilder.create(stringOption).allowAnyValue(true).allowEmptyValue(false).values(BuiltInRegistries.ITEM.keySet().stream().map(ResourceLocation::toString).toList());
+        }
+        else if (name.contains("blocks")) {
+            return stringOption -> DropdownStringControllerBuilder.create(stringOption).allowAnyValue(true).allowEmptyValue(false).values(BuiltInRegistries.BLOCK.keySet().stream().map(ResourceLocation::toString).toList());
+        }
+        return StringControllerBuilder::create;
     }
 
     // Set a config field.

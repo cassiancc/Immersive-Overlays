@@ -205,7 +205,6 @@ legacyForge {
 
 dependencies {
     modImplementation("cc.cassian.asphodel:asphodel-api-forge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
-    jarJar("cc.cassian.asphodel:asphodel-api-forge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
     interfaceInjectionData("cc.cassian.asphodel:asphodel-api-forge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
 
     // Cloth Config
@@ -360,8 +359,8 @@ publishMods {
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        embeds("asphodel-api")
-        optional("cloth-config")
+        requires("asphodel-api")
+        optional("yacl")
     }
 
     curseforge {
@@ -369,7 +368,7 @@ publishMods {
         accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        embeds("asphodel-api")
+        requires("asphodel-api")
         client = true
         server = false
     }
