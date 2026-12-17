@@ -84,12 +84,9 @@ public class ModConfig {
     // temperature
     public boolean temperature_enable = true;
     public boolean temperature_icons = true;
-    public int temperature_hot_colour = 16759694;
-    public int temperature_cold_colour = 9371647;
-    public int temperature_temperate_colour = 16777215;
     public int temperature_vertical_position = 112;
     public boolean temperature_horizontal_position_left = true;
-    public List<String> temperature_items = List.of("oreganized:thermometer", "toughasnails:thermometer", "legendarysurvivaloverhaul:thermometer", "cold_sweat:thermometer");
+    public List<String> temperature_items = List.of("oreganized:thermometer", "toughasnails:thermometer", "legendarysurvivaloverhaul:thermometer", "cold_sweat:thermometer", "homeostatic:thermometer");
     public List<String> temperature_blocks = List.of();
 
     // compat
@@ -110,6 +107,7 @@ public class ModConfig {
     //? if fabric || 1.21.1 {
     public boolean compat_thermoo_temperature = true;
     //?}
+    public boolean compat_homeostatic_temperature = true;
 
     // biomes
     public boolean biome_enable = true;
@@ -180,7 +178,7 @@ public class ModConfig {
     public List<String> moon_items = List.of("urkazmoontools:moonclock_item", "tide:lunar_calendar", "twilightforest:moon_dial", "spectrum:crescent_clock");
     public List<String> moon_blocks = List.of("tide:lunar_calendar", "urkazmoontools:moonsensor_blockitem");
 
-    public static void load() {
+	public static void load() {
         if (!Files.exists(configPath())) {
             save();
             return;

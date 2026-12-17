@@ -3,6 +3,8 @@ package cc.cassian.immersiveoverlays.compat;
 import cc.cassian.immersiveoverlays.overlay.TemperatureOverlay;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+
+import static cc.cassian.immersiveoverlays.overlay.TemperatureOverlay.TemperaturePair.*;
 //? if neoforge || forge {
 /*import com.momosoftworks.coldsweat.client.gui.Overlays;
 import com.momosoftworks.coldsweat.config.ConfigSettings;
@@ -16,7 +18,7 @@ public class ColdSweatCompat {
     public static TemperatureOverlay.TemperaturePair getTemperaturePair(LocalPlayer player) {
         long temperature = Math.round(getAmbientTemperature(player));
         double comparableTemperature;
-        String sprite;
+        TemperatureOverlay.TemperaturePair sprite;
         int colour;
         if (isCelsius()) {
             comparableTemperature = (temperature * 1.8) + 32;
@@ -24,34 +26,25 @@ public class ColdSweatCompat {
             comparableTemperature = temperature;
         }
         if (comparableTemperature >= 121) {
-            sprite = "heat_8";
-            colour = 15545147;
+            sprite = HEAT_8;
         } else if (comparableTemperature > 115) {
-            sprite = "heat_7";
-            colour = 12539712;
+            sprite = HEAT_7;
         }  else if (comparableTemperature > 110) {
-            sprite = "heat_6";
-            colour = 16742400;
+            sprite = HEAT_6;
         }  else if (comparableTemperature > 100) {
-            sprite = "heat_5";
-            colour = 12545600;
+            sprite = HEAT_5;
         }  else if (comparableTemperature > 90) {
-            sprite = "heat_4";
-            colour = 16175917;
+            sprite = HEAT_4;
         }  else if (comparableTemperature > 78) {
-            sprite = "heat_3";
-            colour = 16311388;
+            sprite = HEAT_3;
         }  else if (comparableTemperature > 65) {
-            sprite = "heat_2";
-            colour = -1;
+            sprite = HEAT_2;
         }  else if (comparableTemperature > 30) {
-            sprite = "heat_1";
-            colour = 7906009;
+            sprite = HEAT_1;
         }  else {
-            sprite = "heat_0";
-            colour = 4169980;
+            sprite = HEAT_0;
         }
-        return new TemperatureOverlay.TemperaturePair(Component.literal(String.valueOf(temperature)), colour, sprite);
+        return sprite.appendTemperature(temperature, !isCelsius());
     }
 
     public static double getAmbientTemperature(LocalPlayer player) {

@@ -44,6 +44,11 @@ public class ModCompat {
      */
     public static final boolean FROZEN_LIB = Platform.INSTANCE.isLoaded("frozenlib");
     /**
+     * Homeostatic - used for Temperature Overlays.
+     * Multiplatform
+     */
+    public static final boolean HOMEOSTATIC = Platform.INSTANCE.isLoaded("homeostatic");
+    /**
      * Homeostatic Seasons - used for Season Overlays.
      * Fabric/NeoForge
      */

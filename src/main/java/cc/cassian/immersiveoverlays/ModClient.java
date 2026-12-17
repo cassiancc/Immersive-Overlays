@@ -22,14 +22,12 @@ public class ModClient {
     public static final String MOD_ID = "immersiveoverlays";
     public static final String MOD_NAME = "Immersive Overlays";
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
-    public static final int CONFIG_VERSION = 5;
+    public static final int CONFIG_VERSION = 6;
     public static boolean DEBUG = false;
     public static ClientEventDispatcher EVENTS = new ClientEventDispatcher(ModClient.MOD_ID);
-    //? if >1.21.8 {
-    /*public static final KeyMapping.Category CATEGORY = EVENTS.registerKeyMappingCategory(locate("keybinds")); // The category translation key used to categorize in the Controls screen
-    *///?} else {
-    public static final String CATEGORY = "key.category.immersiveoverlays.keybinds";
-     //?}
+    //~ if >1.21.8 'String'-> 'KeyMapping.Category' {
+    public static final String CATEGORY = EVENTS.registerKeyMappingCategory(locate("keybinds")); // The category translation key used to categorize in the Controls screen
+    //~}
 
     //~ if >26.2 'KEYSYM'->'KEYBOARD' {
     // A key mapping with keyboard as the default

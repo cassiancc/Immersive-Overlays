@@ -319,6 +319,7 @@ dependencies {
     if (hasProperty("deps.frozenlib")) {
         compileOnly("maven.modrinth:frozenlib:${mod.dep("frozenlib")}")
     }
+    compileOnly("maven.modrinth:homeostatic:${mod.dep("homeostatic")}")
 
     // Backpacked
     compileOnly("curse.maven:backpacked-352835:${mod.dep("backpacked")}")
