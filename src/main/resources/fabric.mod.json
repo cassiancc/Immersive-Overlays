@@ -18,7 +18,8 @@
     "DavigJ",
     "semper-idem",
     "Yawp Baron",
-    "sierra_wx"
+    "sierra_wx",
+    "rainbowmechanism"
   ],
   "contact": {
     "sources": "https://github.com/cassiancc/Immersive-Overlays",
@@ -26,7 +27,7 @@
     "homepage": "https://modrinth.com/mod/immersive-overlays"
   },
   "license": "MIT",
-  "icon": "icon.png",
+  "icon": "assets/immersiveoverlays/icon.png",
   "environment": "client",
   "mixins": [
     "immersiveoverlays.mixins.json"
@@ -40,10 +41,10 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.15.7",
+    "fabricloader": ">=0.19.5",
     "minecraft": "${minecraft}",
     "fabric-api": "*",
-    "mru": ">=1.0.40"
+    "asphodel_api": ">=1.4.1"
   },
   "recommends": {
     "cloth-config": "*",

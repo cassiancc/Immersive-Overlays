@@ -170,6 +170,7 @@ repositories {
         }
     }
     flatDir { dirs("libs") }
+    mavenLocal()
 }
 
 legacyForge {
@@ -203,9 +204,8 @@ legacyForge {
 
 
 dependencies {
-    modImplementation("cc.cassian.mru:mru-forge:${mod.dep("mru")}+${property("deps.minecraft")}")
-    jarJar("cc.cassian.mru:mru-forge:${mod.dep("mru")}+${property("deps.minecraft")}")
-    interfaceInjectionData("cc.cassian.mru:mru-forge:${mod.dep("mru")}+${property("deps.minecraft")}")
+    modImplementation("cc.cassian.asphodel:asphodel-api-forge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
+    interfaceInjectionData("cc.cassian.asphodel:asphodel-api-forge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
 
     // Cloth Config
     modImplementation("me.shedaniel.cloth:cloth-config-forge:${mod.dep("cloth_version")}")
@@ -264,11 +264,12 @@ dependencies {
     modImplementation("curse.maven:framework-549225:${mod.dep("framework")}")
 
     modCompileOnly("maven.modrinth:enhanced-celestials:${mod.dep("enhanced_celestials")}")
-    modImplementation("maven.modrinth:enhanced-celestials-2-core:${mod.dep("enhanced_celestials_2")}")
-    modImplementation("maven.modrinth:corgilib:${mod.dep("corgilib")}")
-    modImplementation("maven.modrinth:data-anchor:${mod.dep("data_anchor")}")
+    modCompileOnly("maven.modrinth:enhanced-celestials-2-core:${mod.dep("enhanced_celestials_2")}")
+    modCompileOnly("maven.modrinth:corgilib:${mod.dep("corgilib")}")
+    modCompileOnly("maven.modrinth:data-anchor:${mod.dep("data_anchor")}")
 //    implementation("dev.corgitaco:TimeCore-forge:1.0.0-b")
     modCompileOnly("maven.modrinth:lunar:${mod.dep("lunar")}")
+    modCompileOnly("maven.modrinth:homeostatic:${mod.dep("homeostatic")}")
 
     modCompileOnly("io.github.llamalad7:mixinextras-common:0.5.0")
     implementation("io.github.llamalad7:mixinextras-forge:0.5.0")
@@ -359,8 +360,8 @@ publishMods {
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        embeds("mru")
-        optional("cloth-config")
+        requires("asphodel-api")
+        optional("yacl")
     }
 
     curseforge {
@@ -368,7 +369,7 @@ publishMods {
         accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        embeds("mru")
+        requires("asphodel-api")
         client = true
         server = false
     }

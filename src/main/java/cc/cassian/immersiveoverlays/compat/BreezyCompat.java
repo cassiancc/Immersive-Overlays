@@ -3,39 +3,41 @@ package cc.cassian.immersiveoverlays.compat;
 //? if forge {
 
 
-/*import codyhuh.breezy.common.network.BreezyNetworking;
+/*import cc.cassian.immersiveoverlays.overlay.WindOverlay;
+import codyhuh.breezy.common.network.BreezyNetworking;
 import codyhuh.breezy.common.network.NewWindSavedData;
 import codyhuh.breezy.core.other.tags.BreezyBiomeTags;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 
+import static cc.cassian.immersiveoverlays.overlay.WindOverlay.Wind.Direction.*;
+
 public class BreezyCompat {
-	private static final String[] WIND_DIRECTIONS = {
-			"east",
-			"southeast",
-			"south",
-			"southwest",
-			"west",
-			"northwest",
-			"north",
-			"northeast"
+	private static final WindOverlay.Wind.Direction[] WIND_DIRECTIONS = {
+			EAST,
+			SOUTHEAST,
+			SOUTH,
+			SOUTHWEST,
+			WEST,
+			NORTHWEST,
+			NORTH,
+			NORTHEAST
 	};
 
 	private static final double[] WIND_ANGLES = {
 			22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5
 	};
 
-	public static Component getWindDirection(LocalPlayer player) {
+	public static WindOverlay.Wind.Direction getWindDirection(LocalPlayer player) {
 		NewWindSavedData windData = BreezyNetworking.CLIENT_CACHE;
 		if (windData == null) {
-			return Component.empty();
+			return WindOverlay.Wind.Direction.NO_WIND;
 		}
 		double wind = Math.round(windData.getWindAtHeight((int) player.getY(), player.level()) * 10) / 10.0;
 		int idx = getWindDxnIndex(wind);
-		return Component.translatable("gui.c.direction." + WIND_DIRECTIONS[idx]);
+		return WIND_DIRECTIONS[idx];
 	}
 
 	public static String getSprite(LocalPlayer player) {

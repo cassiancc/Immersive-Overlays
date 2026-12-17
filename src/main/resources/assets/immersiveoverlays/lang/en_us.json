@@ -178,6 +178,7 @@
   "gui.c.temperature.temperate": "Temperate",
   "gui.c.temperature.heat_stroke": "Heat Stroke",
   "gui.c.temperature.frostbite": "Frostbite",
+  "gui.c.temperature.icy": "Icy",
   "gui.c.temperature.normal": "Normal",
   "gui.c.direction.north": "North",
   "gui.c.direction.east": "East",

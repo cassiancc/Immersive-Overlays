@@ -1,6 +1,6 @@
 package cc.cassian.immersiveoverlays.config;
 
-import cc.cassian.mru.Platform;
+import cc.cassian.asphodel.Platform;
 import cc.cassian.immersiveoverlays.ModClient;
 import cc.cassian.immersiveoverlays.helpers.ModLists;
 import com.google.gson.FieldNamingPolicy;
@@ -84,12 +84,9 @@ public class ModConfig {
     // temperature
     public boolean temperature_enable = true;
     public boolean temperature_icons = true;
-    public int temperature_hot_colour = 16759694;
-    public int temperature_cold_colour = 9371647;
-    public int temperature_temperate_colour = 16777215;
     public int temperature_vertical_position = 112;
     public boolean temperature_horizontal_position_left = true;
-    public List<String> temperature_items = List.of("oreganized:thermometer", "toughasnails:thermometer", "legendarysurvivaloverhaul:thermometer", "cold_sweat:thermometer");
+    public List<String> temperature_items = List.of("oreganized:thermometer", "toughasnails:thermometer", "legendarysurvivaloverhaul:thermometer", "cold_sweat:thermometer", "homeostatic:thermometer");
     public List<String> temperature_blocks = List.of();
 
     // compat
@@ -110,6 +107,7 @@ public class ModConfig {
     //? if fabric || 1.21.1 {
     public boolean compat_thermoo_temperature = true;
     //?}
+    public boolean compat_homeostatic_temperature = true;
 
     // biomes
     public boolean biome_enable = true;
@@ -145,9 +143,13 @@ public class ModConfig {
     public boolean compat_serene_seasons = true;
     public boolean compat_fabric_seasons = true;
     public boolean compat_simple_seasons = true;
+    //? if >1.21
+    public boolean compat_homeostatic_seasons = true;
     //? if forge || neoforge {
     /*public boolean compat_tfc_seasons = true;
-    public boolean compat_ecliptic_seasons = true;
+    *///?}
+    //? if forge || neoforge || (fabric && >26) {
+    /*public boolean compat_ecliptic_seasons = true;
     *///?}
 
     // wind
@@ -156,9 +158,12 @@ public class ModConfig {
     public int wind_vertical_position = 90;
     public boolean wind_horizontal_position_left = true;
     public int wind_colour = 0x9c7934;
-    public boolean compat_breezy = true;
+    //? forge
+    //public boolean compat_breezy = true;
+    //? fabric || >=26.2
+    public boolean compat_frozenlib = true;
     public List<String> wind_items = List.of("breezy:gust_gauge");
-    public List<String> wind_blocks = List.of();
+    public List<String> wind_blocks = List.of("supplementaries:wind_vane");
     public boolean compat_dead_reckoning = true;
     public int compass_lodestone_colour = -1500560;
     public int compass_recovery_colour = -7405585;
@@ -173,7 +178,7 @@ public class ModConfig {
     public List<String> moon_items = List.of("urkazmoontools:moonclock_item", "tide:lunar_calendar", "twilightforest:moon_dial", "spectrum:crescent_clock");
     public List<String> moon_blocks = List.of("tide:lunar_calendar", "urkazmoontools:moonsensor_blockitem");
 
-    public static void load() {
+	public static void load() {
         if (!Files.exists(configPath())) {
             save();
             return;

@@ -12,6 +12,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.biome.Biome;
 
+import static cc.cassian.immersiveoverlays.overlay.TemperatureOverlay.TemperaturePair.*;
+
 public class FabricCompat {
     /**
      * As this is a clientside mod, Fabric API's client tag API is required to read tag information.
@@ -24,14 +26,14 @@ public class FabricCompat {
                 //? if <1.21
                 //ConventionalBiomeTags.CLIMATE_HOT
                 ,biomeHolder)) {
-            return new TemperatureOverlay.TemperaturePair(Component.translatable("gui.c.temperature.hot"), ModConfig.get().temperature_hot_colour, "heat_4");
+            return HEAT_4;
         } else if (ClientTags.isInWithLocalFallback(
                 //? if >1.21
                 ConventionalBiomeTags.IS_COLD
                 //? if <1.21
                 //ConventionalBiomeTags.CLIMATE_COLD
                 , biomeHolder)) {
-            return new TemperatureOverlay.TemperaturePair(Component.translatable("gui.c.temperature.cold"), ModConfig.get().temperature_cold_colour, "heat_0");
-        } else return new TemperatureOverlay.TemperaturePair(Component.translatable("gui.c.temperature.temperate"), ModConfig.get().temperature_temperate_colour, "heat_1");
+            return HEAT_1;
+        } else return HEAT_2;
     }
 }

@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.9]
+
+### Changed
+- Asphodel API is no longer bundled.
+- Support for 26.4.
+- YACL dropdowns now show item name previews.
+
+## [1.8.8]
+
+### Fixed
+- Updated bundled Asphodel API dependency to support Java 17.
+
+## [1.8.7]
+
+### Changed
+- Now bundles Asphodel API rather than MRU.
+
+## [1.8.6]
+
+### Added
+- Textures for Alex's Caves, Better End, Better Nether, Oh The Biomes We've Gone, and The Bumblezone biome overlays by rainbowmechanism.
+- Support for Ecliptic Seasons Fabricated.
+- Ecliptic Seasons support now uses their season translations.
+
+## [1.8.5]
+
+### Fixed
+- Oreganized 5.3.0 support (thanks @PossibleTrngl!)
+
 ## [1.8.4]
 
 ### Fixed

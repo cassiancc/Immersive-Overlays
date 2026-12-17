@@ -30,7 +30,7 @@ This feature supports all vanilla biomes, as well as some modded biomes. Mod sup
 
 An overlay displaying the current season is displayed whenever the player has a calendar in their inventory, including in a bundle.
 
-This requires a compatible seasons mod, with support for [Serene Seasons](https://modrinth.com/mod/serene-seasons), [Fabric Seasons](https://modrinth.com/mod/fabric-seasons), [Ecliptic Seasons](https://www.curseforge.com/minecraft/mc-mods/ecliptic-seasons) and [Simple Seasons](https://modrinth.com/mod/simple-seasons).
+This requires a compatible seasons mod, with support for [Serene Seasons](https://modrinth.com/mod/serene-seasons), [Fabric Seasons](https://modrinth.com/mod/fabric-seasons), [Ecliptic Seasons](https://www.curseforge.com/minecraft/mc-mods/ecliptic-seasons) and [Simple Seasons](https://modrinth.com/mod/simple-seasons), and [Homeostatic Seasons](https://modrinth.com/mod/homeostatic-seasons).
 
 ## Temperature Overlays
 
@@ -55,6 +55,7 @@ An overlay displaying the current temperature is displayed whenever the player h
 An overlay displaying wind intensity and direction is displayed whenever the player has a gust gauge in their inventory, including in a bundle.
 
 - With [Breezy](https://modrinth.com/mod/breezy) installed, this data is sourced from the Gust Gauge.
+- With [FrozenLib](https://modrinth.com/mod/frozenlib/) installed, this data is sourced from its wind manager. Config changes are needed to see the overlay in this case - FrozenLib has no wind detector item.
 
 ## Moon Overlays
 
@@ -129,5 +130,7 @@ Textures for No Man's Land, Abundant Atmosphere, and New World biome overlays by
 Textures for Clifftree biome overlays by [Kelpiesaurus](https://modrinth.com/user/Kelpiesaurus).
 
 Textures for Bloom biome overlays by [sierra_wx](https://modrinth.com/user/sierra_wx))
+
+Textures for Alex's Caves, Better End, Better Nether, Oh The Biomes We've Gone, and The Bumblezone biome overlays by rainbowmechanism.
 
 This repository contains remapped copies of [Antique Atlas 4](https://modrinth.com/mod/antique-atlas-4), as the Fabric version cannot be remapped by ModDevGradle.

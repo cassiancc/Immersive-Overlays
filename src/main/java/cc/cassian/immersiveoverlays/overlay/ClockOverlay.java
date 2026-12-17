@@ -1,7 +1,7 @@
 package cc.cassian.immersiveoverlays.overlay;
 
-import cc.cassian.mru.client.util.ClientUtil;
-import cc.cassian.mru.client.util.HudUtils;
+import cc.cassian.asphodel.client.util.ClientUtil;
+import cc.cassian.asphodel.client.util.HudUtils;
 import cc.cassian.immersiveoverlays.ModClient;
 import cc.cassian.immersiveoverlays.compat.*;
 import cc.cassian.immersiveoverlays.config.ModConfig;
@@ -108,14 +108,8 @@ public class ClockOverlay {
                 seasonTextYPlacement+=15;
             }
             HudUtils.drawString(guiGraphics, mc.font, season.name, xPlacement-xOffset+iconXOffset, seasonTextYPlacement, ModConfig.get().clock_text_colour);
-            var sprite = getSprite(season.sprite);
-            HudUtils.blitSprite(guiGraphics, sprite, xPlacement-xOffset-1, seasonTextYPlacement-4);
+            HudUtils.blitSprite(guiGraphics, season.sprite, xPlacement-xOffset-1, seasonTextYPlacement-4);
         }
-    }
-
-    public static ResourceLocation getSprite(String season) {
-        var spriteText = season.replace("early_", "").replace("mid_", "").replace("late_", "").replace("autumn", "fall");
-        return ModClient.locate("textures/gui/sprites/"+spriteText+".png");
     }
 
     public static String getWeather(Player player) {
@@ -179,7 +173,7 @@ public class ClockOverlay {
 
     public static boolean shouldShowSeasons() {
         if (ModConfig.get().clock_seasons && showSeason) {
-            return ModCompat.SERENE_SEASONS || ModCompat.SIMPLE_SEASONS || ModCompat.FABRIC_SEASONS || ModCompat.TERRAFIRMACRAFT || ModCompat.ECLIPTIC_SEASONS;
+            return ModCompat.SERENE_SEASONS || ModCompat.SIMPLE_SEASONS || ModCompat.FABRIC_SEASONS || ModCompat.TERRAFIRMACRAFT || ModCompat.ECLIPTIC_SEASONS || ModCompat.HOMEOSTATIC_SEASONS;
         }
         return false;
     }
@@ -196,16 +190,20 @@ public class ClockOverlay {
             if (ModCompat.SIMPLE_SEASONS && ModConfig.get().compat_simple_seasons) {
                 season = new Season(SimpleSeasonsCompat.getSeason(level));
             }
+            //? if >1.21 {
+            if (ModCompat.HOMEOSTATIC_SEASONS && ModConfig.get().compat_homeostatic_seasons) {
+                season = HomeostaticSeasonsCompat.getSeason(level);
+            }
+            //?}
             //? if forge || neoforge {
             /*if (ModCompat.TERRAFIRMACRAFT && ModConfig.get().compat_tfc_seasons) {
                 var tfcCompat = TerrafirmacraftCompat.getSeason(level);
                 if (tfcCompat != null) season = new Season(tfcCompat);
             }
             *///?}
-            //? if (forge || neoforge) {
+            //? if (forge || neoforge || (fabric && >26)) {
              /*if (ModCompat.ECLIPTIC_SEASONS && ModConfig.get().compat_ecliptic_seasons) {
-                var eclipticCompat = EclipticSeasonsCompat.getSeason(level, pos);
-                if (eclipticCompat != null) season = new Season(eclipticCompat);
+                season = EclipticSeasonsCompat.getSeason(level, pos);
             }
             *///?}
         }
@@ -216,10 +214,10 @@ public class ClockOverlay {
         return ClockOverlay.showTime || ClockOverlay.showWeather || ClockOverlay.showDayCount || shouldShowSeasons() || (ModConfig.get().moon_reduced_info && MoonOverlay.showMoon(Minecraft.getInstance()));
     }
 
-    public record Season(String sprite, Component name) {
+    public record Season(ResourceLocation sprite, Component name) {
+
         public Season(String sprite, Component name) {
-            this.sprite = sprite.toLowerCase(Locale.ROOT);
-            this.name = name;
+            this(getSprite(sprite.toLowerCase(Locale.ROOT)), name);
         }
 
         public Season(String sprite) {
@@ -228,6 +226,11 @@ public class ClockOverlay {
 
         public static Component createSeasonText(String sprite) {
             return Component.translatableWithFallback("gui.c.season."+sprite, WordUtils.capitalizeFully(sprite.replace("_", " ")));
+        }
+
+        public static ResourceLocation getSprite(String season) {
+            var spriteText = season.replace("early_", "").replace("mid_", "").replace("late_", "").replace("autumn", "fall");
+            return ModClient.locate("textures/gui/sprites/"+spriteText+".png");
         }
 
         public static final Season UNKNOWN = new Season("unknown");

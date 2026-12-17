@@ -163,6 +163,7 @@ repositories {
     }
     flatDir { dirs("libs") }
     mavenCentral()
+    mavenLocal()
 }
 
 neoForge {
@@ -219,9 +220,8 @@ tasks {
 }
 
 dependencies {
-    implementation("cc.cassian.mru:mru-neoforge:${mod.dep("mru")}+${property("deps.minecraft")}")
-    jarJar("cc.cassian.mru:mru-neoforge:${mod.dep("mru")}+${property("deps.minecraft")}")
-    interfaceInjectionData("cc.cassian.mru:mru-neoforge:${mod.dep("mru")}+${property("deps.minecraft")}")
+    implementation("cc.cassian.asphodel:asphodel-api-neoforge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
+    interfaceInjectionData("cc.cassian.asphodel:asphodel-api-neoforge:${mod.dep("asphodel_api")}+${property("deps.minecraft")}")
 
     // Cloth Config
     if (hasProperty("deps.cloth_version")) {
@@ -313,6 +313,14 @@ dependencies {
 //        runtimeOnly("maven.modrinth:thermoo:${property("deps.thermoo")}")
     }
 
+    if (hasProperty("deps.homeostatic_seasons")) {
+        compileOnly("maven.modrinth:j3xSC4PA:${mod.dep("homeostatic_seasons")}")
+    }
+    if (hasProperty("deps.frozenlib")) {
+        compileOnly("maven.modrinth:frozenlib:${mod.dep("frozenlib")}")
+    }
+    compileOnly("maven.modrinth:homeostatic:${mod.dep("homeostatic")}")
+
     // Backpacked
     compileOnly("curse.maven:backpacked-352835:${mod.dep("backpacked")}")
     compileOnly("curse.maven:framework-549225:${mod.dep("framework")}")
@@ -378,8 +386,8 @@ publishMods {
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft") as String)
         minecraftVersions.addAll(additionalVersions)
-        embeds("mru")
-        optional("cloth-config")
+        requires("asphodel-api")
+        optional("yacl")
     }
 
     curseforge {
@@ -393,7 +401,7 @@ publishMods {
         minecraftVersions.addAll(additionalVersions)
         client = true
         server = false
-        embeds("mru")
+        requires("asphodel-api")
     }
 }
 

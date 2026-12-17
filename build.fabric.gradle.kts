@@ -41,7 +41,6 @@ jsonlang {
 }
 
 repositories {
-    mavenLocal()
     maven {
         name = "shedaniel (Cloth Config)"
         url = uri("https://maven.shedaniel.me/")
@@ -178,6 +177,7 @@ repositories {
         }
     }
     mavenCentral()
+    mavenLocal()
 
 }
 
@@ -187,14 +187,8 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
-    modImplementation("cc.cassian.mru:mru-fabric:${mod.dep("mru")}+${property("deps.minecraft")}")
-    include("cc.cassian.mru:mru-fabric:${mod.dep("mru")}+${property("deps.minecraft")}")
-
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    if (stonecutter.eval(mcVersion, ">26")) {
-        modImplementation("maven.modrinth:mcqoy:0.4.1+fabric-26.1")
-    } else {
-        modImplementation("maven.modrinth:mcqoy:k8u6AZVM")
+    modImplementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel_api")}+${property("deps.minecraft")}"){
+        exclude("net.fabricmc")
     }
 
     // Cloth Config
@@ -220,7 +214,7 @@ dependencies {
     // Fabric Seasons
     if (hasProperty("deps.fabric_seasons")) {
         modCompileOnly("maven.modrinth:fabric-seasons:${mod.dep("fabric_seasons")}")
-        modLocalRuntime("maven.modrinth:fabric-seasons:${mod.dep("fabric_seasons")}")
+//        modLocalRuntime("maven.modrinth:fabric-seasons:${mod.dep("fabric_seasons")}")
     } else {
         modCompileOnly("maven.modrinth:fabric-seasons:2.4.2-BETA+1.21")
     }
@@ -347,7 +341,16 @@ dependencies {
     modCompileOnly("maven.modrinth:bplb:v1.1.1")
     modCompileOnly("maven.modrinth:player-locator-plus:${mod.dep("player_locator_plus")}")
 //    modLocalRuntime("maven.modrinth:player-locator-plus:${mod.dep("player_locator_plus")}")
-
+    if (hasProperty("deps.ecliptic_seasons")) {
+        modCompileOnly("maven.modrinth:ecliptic-seasons-fabricated:${mod.dep("ecliptic_seasons")}")
+//        modLocalRuntime("maven.modrinth:ecliptic-seasons-fabricated:${mod.dep("ecliptic_seasons")}")
+    }
+    if (hasProperty("deps.homeostatic_seasons")) {
+        modCompileOnly("maven.modrinth:j3xSC4PA:${mod.dep("homeostatic_seasons")}")
+    }
+    modImplementation("maven.modrinth:homeostatic:${mod.dep("homeostatic")}")
+    modImplementation("maven.modrinth:frozenlib:${mod.dep("frozenlib")}")
+    modImplementation("net.fabricmc:fabric-language-kotlin:1.14.4+kotlin.2.5.0")
     // Mixin Constraints - embedded
     implementation("com.moulberry:mixinconstraints:1.0.9")
     include("com.moulberry:mixinconstraints:1.0.9")
@@ -436,17 +439,17 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft") as String)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
-        optional("cloth-config")
-        embeds("mru")
+        requires("asphodel-api")
+        optional("yacl")
     }
 
     curseforge {
         projectId = property("publish.curseforge") as String
         accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft") as String)
-        minecraftVersions.addAll(additionalVersions)
+        minecraftVersions.addAll(additionalVersions.map { it.replace("-rc-1", "-snapshot") })
         requires("fabric-api")
-        embeds("mru")
+        requires("asphodel-api")
         client = true
         server = false
     }
