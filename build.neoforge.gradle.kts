@@ -313,6 +313,10 @@ dependencies {
 //        runtimeOnly("maven.modrinth:thermoo:${property("deps.thermoo")}")
     }
 
+    if (hasProperty("deps.homeostatic_seasons")) {
+        compileOnly("maven.modrinth:j3xSC4PA:${mod.dep("homeostatic_seasons")}")
+    }
+
     // Backpacked
     compileOnly("curse.maven:backpacked-352835:${mod.dep("backpacked")}")
     compileOnly("curse.maven:framework-549225:${mod.dep("framework")}")

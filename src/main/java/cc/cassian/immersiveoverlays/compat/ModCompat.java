@@ -3,7 +3,7 @@ package cc.cassian.immersiveoverlays.compat;
 import cc.cassian.asphodel.Platform;
 
 public class ModCompat {
-    /**
+	/**
      * Breezy - used for Wind Direction Overlays.
      * Forge
      */
@@ -38,6 +38,11 @@ public class ModCompat {
      * Fabric
      */
     public static final boolean FABRIC_SEASONS = Platform.INSTANCE.isLoaded("seasons");
+    /**
+     * Homeostatic Seasons - used for Season Overlays.
+     * Fabric/NeoForge
+     */
+    public static final boolean HOMEOSTATIC_SEASONS = Platform.INSTANCE.isLoaded("homeostaticseasons");
     /**
      * Legendary Survival Overhaul - used for Temperature Overlays.
      * Forge

@@ -345,6 +345,9 @@ dependencies {
         modCompileOnly("maven.modrinth:ecliptic-seasons-fabricated:${mod.dep("ecliptic_seasons")}")
 //        modLocalRuntime("maven.modrinth:ecliptic-seasons-fabricated:${mod.dep("ecliptic_seasons")}")
     }
+    if (hasProperty("deps.homeostatic_seasons")) {
+        modImplementation("maven.modrinth:j3xSC4PA:${mod.dep("homeostatic_seasons")}")
+    }
 
     // Mixin Constraints - embedded
     implementation("com.moulberry:mixinconstraints:1.0.9")

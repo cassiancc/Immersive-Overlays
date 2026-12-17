@@ -145,6 +145,8 @@ public class ModConfig {
     public boolean compat_serene_seasons = true;
     public boolean compat_fabric_seasons = true;
     public boolean compat_simple_seasons = true;
+    //? if >1.21
+    public boolean compat_homeostatic_seasons = true;
     //? if forge || neoforge {
     /*public boolean compat_tfc_seasons = true;
     *///?}
@@ -175,7 +177,7 @@ public class ModConfig {
     public List<String> moon_items = List.of("urkazmoontools:moonclock_item", "tide:lunar_calendar", "twilightforest:moon_dial", "spectrum:crescent_clock");
     public List<String> moon_blocks = List.of("tide:lunar_calendar", "urkazmoontools:moonsensor_blockitem");
 
-    public static void load() {
+	public static void load() {
         if (!Files.exists(configPath())) {
             save();
             return;
