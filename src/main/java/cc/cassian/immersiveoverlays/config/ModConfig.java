@@ -160,9 +160,12 @@ public class ModConfig {
     public int wind_vertical_position = 90;
     public boolean wind_horizontal_position_left = true;
     public int wind_colour = 0x9c7934;
-    public boolean compat_breezy = true;
+    //? forge
+    //public boolean compat_breezy = true;
+    //? fabric || >=26.2
+    public boolean compat_frozenlib = true;
     public List<String> wind_items = List.of("breezy:gust_gauge");
-    public List<String> wind_blocks = List.of();
+    public List<String> wind_blocks = List.of("supplementaries:wind_vane");
     public boolean compat_dead_reckoning = true;
     public int compass_lodestone_colour = -1500560;
     public int compass_recovery_colour = -7405585;
@@ -177,7 +180,7 @@ public class ModConfig {
     public List<String> moon_items = List.of("urkazmoontools:moonclock_item", "tide:lunar_calendar", "twilightforest:moon_dial", "spectrum:crescent_clock");
     public List<String> moon_blocks = List.of("tide:lunar_calendar", "urkazmoontools:moonsensor_blockitem");
 
-	public static void load() {
+    public static void load() {
         if (!Files.exists(configPath())) {
             save();
             return;

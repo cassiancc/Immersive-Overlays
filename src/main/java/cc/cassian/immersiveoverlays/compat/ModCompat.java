@@ -39,6 +39,11 @@ public class ModCompat {
      */
     public static final boolean FABRIC_SEASONS = Platform.INSTANCE.isLoaded("seasons");
     /**
+     * FrozenLib - used for Wind Overlays.
+     * Fabric/NeoForge
+     */
+    public static final boolean FROZEN_LIB = Platform.INSTANCE.isLoaded("frozenlib");
+    /**
      * Homeostatic Seasons - used for Season Overlays.
      * Fabric/NeoForge
      */

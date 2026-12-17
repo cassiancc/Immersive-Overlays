@@ -346,9 +346,10 @@ dependencies {
 //        modLocalRuntime("maven.modrinth:ecliptic-seasons-fabricated:${mod.dep("ecliptic_seasons")}")
     }
     if (hasProperty("deps.homeostatic_seasons")) {
-        modImplementation("maven.modrinth:j3xSC4PA:${mod.dep("homeostatic_seasons")}")
+        modCompileOnly("maven.modrinth:j3xSC4PA:${mod.dep("homeostatic_seasons")}")
     }
-
+    modImplementation("maven.modrinth:frozenlib:${mod.dep("frozenlib")}")
+    modImplementation("net.fabricmc:fabric-language-kotlin:1.14.4+kotlin.2.5.0")
     // Mixin Constraints - embedded
     implementation("com.moulberry:mixinconstraints:1.0.9")
     include("com.moulberry:mixinconstraints:1.0.9")

@@ -316,6 +316,9 @@ dependencies {
     if (hasProperty("deps.homeostatic_seasons")) {
         compileOnly("maven.modrinth:j3xSC4PA:${mod.dep("homeostatic_seasons")}")
     }
+    if (hasProperty("deps.frozenlib")) {
+        compileOnly("maven.modrinth:frozenlib:${mod.dep("frozenlib")}")
+    }
 
     // Backpacked
     compileOnly("curse.maven:backpacked-352835:${mod.dep("backpacked")}")
