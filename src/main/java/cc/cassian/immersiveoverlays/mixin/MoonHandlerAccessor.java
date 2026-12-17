@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @IfModLoaded("lunar")
 @Mixin(MoonHandler.class)
 public interface MoonHandlerAccessor {
-	@Accessor
+	@Accessor(remap = false)
 	static String getMoonID() {
 		throw new UnsupportedOperationException();
 	}

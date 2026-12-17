@@ -348,8 +348,8 @@ dependencies {
     if (hasProperty("deps.homeostatic_seasons")) {
         modCompileOnly("maven.modrinth:j3xSC4PA:${mod.dep("homeostatic_seasons")}")
     }
-    modImplementation("maven.modrinth:homeostatic:${mod.dep("homeostatic")}")
-    modImplementation("maven.modrinth:frozenlib:${mod.dep("frozenlib")}")
+    modCompileOnly("maven.modrinth:homeostatic:${mod.dep("homeostatic")}")
+    modCompileOnly("maven.modrinth:frozenlib:${mod.dep("frozenlib")}")
     modImplementation("net.fabricmc:fabric-language-kotlin:1.14.4+kotlin.2.5.0")
     // Mixin Constraints - embedded
     implementation("com.moulberry:mixinconstraints:1.0.9")
